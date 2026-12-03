@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olayinka . L – WordPress developer and designer in Lagos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#dff1e6;--blush:#fde8e8;--ink:#0b2418;--mute:#47604f;--line:#d6e5dc;--red:#c8102e;--green:#0e6b3b;--deep:#0a4a28;--btn:#c8102e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07160f;--soft:#0b2417;--blush:#240b10;--ink:#f2f7f3;--mute:#a9c2b3;--line:#1e3d2c;--red:#ff6b7d;--green:#62d896;--deep:#063a1f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#07160f;--soft:#0b2417;--blush:#240b10;--ink:#f2f7f3;--mute:#a9c2b3;--line:#1e3d2c;--red:#ff6b7d;--green:#62d896;--deep:#063a1f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:60}
+h1,h2,h3{line-height:1.1;margin:0 0 .6em;font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.4vw,4.8rem)}h2{font-size:clamp(1.9rem,4vw,3rem)}h3{font-size:1.2rem;letter-spacing:-.01em;color:var(--green)}
+p{margin:0 0 1em;max-width:64ch;color:var(--mute)}a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin:0 auto}
+.top{background:var(--deep);color:#e8f4ec;font-size:.9rem;padding:.55rem 0}
+.top .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.top a{color:#fff;text-decoration:underline;font-weight:600}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:6px solid transparent;border-image:repeating-linear-gradient(135deg,var(--red) 0 16px,#fff 16px 32px,var(--green) 32px 48px) 1}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:.5rem}.logo b{color:var(--red)}
+.mk{position:relative;display:inline-block;width:46px;height:46px;border-radius:50%;background:#fff;flex:none}
+.mk img{position:absolute;left:20%;top:22%;width:60%;height:68%;object-fit:contain}
+.mk .hat{position:absolute;width:76%;height:auto;left:-14%;top:-32%;transform:rotate(-14deg);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.mk.lg{width:clamp(76px,12vw,130px);height:clamp(76px,12vw,130px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.links{display:flex;align-items:center;gap:1.6rem}.links a{text-decoration:none;font-weight:600;font-size:.98rem;padding:.2rem 0;border-bottom:2px solid transparent}
+.links a:hover,.links a[aria-current]{color:var(--red);border-color:var(--red)}.links a.btn{border:2px solid var(--btn);color:#fff;padding:.7rem 1.2rem}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:.5rem .8rem;font:600 .95rem Manrope;cursor:pointer}
+@media(max-width:940px){.menu{display:block}.links{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:1.2rem 1.25rem}.links.open{display:flex}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--btn);color:#fff;border:2px solid var(--btn);padding:.85rem 1.5rem;border-radius:10px;font:700 1rem Manrope;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--green)}
+.btn.green{background:var(--green);border-color:var(--green)}.btn.light{background:#fff;color:#0a4a28;border-color:#fff}.btn.outl{background:transparent;color:#fff;border-color:#fff}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.view{display:none}.view.on{display:block}
+.hero{position:relative;overflow:hidden;padding:clamp(3.5rem,9vw,7rem) 0 clamp(3rem,6vw,4.5rem);background:linear-gradient(180deg,var(--soft),var(--bg))}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}.hero h1{max-width:15ch}.hero h1 em{font-style:normal;color:var(--red)}
+.sub{font-size:1.3rem;max-width:56ch;margin:1.2rem 0 2rem}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.5rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--line)}
+.kpi b{display:block;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:var(--green)}.kpi span{color:var(--mute);font-size:.98rem}
+.works{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.works .wrap{display:flex;align-items:center;gap:1rem 3rem;flex-wrap:wrap;justify-content:space-between}
+.works b{color:var(--mute);font-weight:600;font-size:.95rem}.works span{font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--green)}
+.page{background:var(--deep);color:#fff;padding:clamp(3rem,7vw,5rem) 0;position:relative;overflow:hidden}
+.page h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:.4em;color:#fff}.page p{color:#cfe6d8;font-size:1.15rem;margin:0}
+.page:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:34px solid rgba(200,16,46,.55)}
+section{padding:clamp(3.2rem,7vw,5.5rem) 0}.soft{background:var(--soft)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:2.8rem}
+@media(max-width:800px){.head{grid-template-columns:1fr}}
+.head h2{margin:0}.head p{margin:0;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+.card{border:1px solid var(--line);border-top:5px solid var(--green);border-radius:14px;padding:1.7rem;background:var(--bg);display:flex;flex-direction:column;gap:.3rem}
+.card:nth-child(even){border-top-color:var(--red)}
+.card p{margin:0 0 .8rem}.card a{margin-top:auto;font-weight:700;color:var(--red);text-decoration:none}.card small{color:var(--red);font-weight:700}
+.proj{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.shot{height:170px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.shot i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.55);width:60%}
+.shot i:first-child{width:35%;height:10px;background:rgba(255,255,255,.9)}.shot i.b{height:46px;width:100%;background:rgba(255,255,255,.25);border-radius:6px}
+.proj .t{padding:1.2rem 1.4rem}.proj small{color:var(--red);font-weight:700}.proj h3{margin:.2rem 0}.proj p{margin:0;font-size:.98rem}
+.g1{background:#0e6b3b}.g2{background:#c8102e}.g3{background:#0a4a28}.g4{background:#9b0d24}.g5{background:#1f8a52}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem}@media(max-width:800px){.split{grid-template-columns:1fr}}
+ul.chk{list-style:none;padding:0;margin:1.4rem 0}ul.chk li{padding:.7rem 0 .7rem 2rem;border-bottom:1px solid var(--line);position:relative}
+ul.chk li:before{content:"✓";position:absolute;left:0;color:var(--red);font-weight:800}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 1.4rem}.tags span{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:.2rem .9rem;font-size:.95rem;font-weight:600}
+h4{margin:1.2rem 0 .2rem;font-size:1rem}
+details{border-bottom:1px solid var(--line);padding:1.2rem 0;max-width:820px}summary{cursor:pointer;font-weight:700;font-size:1.1rem}summary::marker{color:var(--red)}details p{margin:.7rem 0 0}
+.band{background:var(--deep);color:#fff;text-align:center;padding:clamp(3.5rem,8vw,5.5rem) 0}
+.band h2{max-width:18ch;margin:0 auto .6em}.band p{margin:0 auto 2rem;color:#cfe6d8}.band .cta{justify-content:center}
+form{display:grid;gap:1rem;border:1px solid var(--line);border-top:5px solid var(--red);border-radius:14px;padding:1.8rem;background:var(--bg)}
+label{display:grid;gap:.35rem;font-weight:700;font-size:.98rem}
+input,select,textarea{font:inherit;font-weight:400;padding:.8rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);width:100%}
+.note{font-size:.9rem;margin:0}
+.ct{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}.ct button{border:1px solid var(--green);background:var(--bg);color:var(--green);border-radius:8px;padding:.2rem .7rem;cursor:pointer;font:600 .9rem Manrope}
+dl{margin:1.2rem 0 0}dt{font-weight:700;margin-top:.8rem;color:var(--green)}dd{margin:0;color:var(--mute)}
+footer{background:#06301a;color:#d4e8db;padding:3.5rem 0 2rem;border-top:6px solid var(--red)}footer p{color:#a4c4b1;max-width:none}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid #1a4a30}@media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}}
+footer h3{font-size:1rem;color:#fff}footer a{text-decoration:none;display:block;padding:.15rem 0}footer a:hover{color:#ff8a99}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;font-size:.9rem}
+.link{background:none;border:0;color:#d4e8db;cursor:pointer;font:inherit;padding:0;margin-left:1rem;text-decoration:underline}
+dialog{max-width:640px;width:calc(100% - 2rem);border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);padding:1.8rem}dialog::backdrop{background:rgba(3,15,8,.7)}
+body{background:var(--blush)}
+section{background:var(--blush)}section.soft{background:var(--soft)}
+.top{background:#c8102e}
+header.nav{background:var(--deep)}
+.logo,.links a{color:#fff}.logo b{color:#ff9aa8}
+.links a:hover,.links a[aria-current]{color:#fff;border-color:#ff9aa8}
+.menu{color:#fff;border-color:#5d8f71}
+@media(max-width:940px){.links{background:var(--deep)}}
+.hero{background:linear-gradient(135deg,#073d20 0%,#0e6b3b 55%,#0a4a28 100%);color:#fff}
+.hero:after{content:"";position:absolute;right:-90px;bottom:-90px;width:320px;height:320px;border-radius:50%;background:rgba(200,16,46,.9);z-index:0}
+.hero .wrap{z-index:1}
+.hg{display:grid;grid-template-columns:.85fr 1.35fr;gap:2.5rem;align-items:center}.hg>div{max-width:none}.hg h1{font-size:clamp(2.2rem,4.2vw,3.6rem);max-width:none}.hg .sub{font-size:1.15rem}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+.vid{position:relative;margin:0;border-radius:16px;border:4px solid #fff;box-shadow:0 0 0 6px #c8102e,0 22px 44px rgba(0,0,0,.35);background:#000}
+.vid video{border-radius:12px}.vid .mk{position:absolute;left:clamp(14px,3vw,36px);top:clamp(40px,7vw,76px);pointer-events:none}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9}.hero h1{color:#fff}.hero h1 em{color:#ff9aa8}.hero p{color:#d9efe2}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.hero .kpi{border-color:rgba(255,255,255,.3)}.hero .kpi b{color:#fff}.hero .kpi span{color:#d9efe2}
+.works{background:#c8102e;border:0}.works b{color:#ffe1e5}.works span{color:#fff}
+.page{background:linear-gradient(120deg,#0a4a28,#0e6b3b)}
+.head h2{border-left:8px solid var(--red);padding-left:1rem}
+.band{background:linear-gradient(135deg,#a50d26,#c8102e)}.band p{color:#ffe1e5}
+.band .btn:not(.outl){background:#fff;color:#a50d26;border-color:#fff}
+.nav .wrap{height:88px}.logo{gap:.9rem;font-size:1.45rem}
+.mk{width:50px;height:64px;border-radius:0;background:none;margin:0 .2rem;animation:spin 7s linear infinite}
+.mk img{left:0;top:0;width:100%;height:100%;filter:invert(1) drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.mk .hat{width:84%;left:-22%;top:-27%}
+.mk.lg{width:clamp(70px,10vw,120px);height:clamp(88px,12.5vw,150px);box-shadow:none}
+@keyframes spin{from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(360deg)}}
+@media(max-width:940px){.links{top:88px}}
+.shot.g1{height:auto;padding:0;aspect-ratio:4/3;background:#3f3a3a}.shot.g1 img{display:block;width:100%;height:100%;object-fit:cover}
+.proj{align-self:start}.shot.g1{display:block;aspect-ratio:auto;line-height:0;background:none}.shot.g1 img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.shot.g2{display:block;height:auto;padding:0;aspect-ratio:auto;line-height:0;background:none}.shot.g2 img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.shot.g3{display:block;height:auto;padding:0;aspect-ratio:auto;line-height:0;background:none}.shot.g3 img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.shot.g4{display:block;height:auto;padding:0;aspect-ratio:auto;line-height:0;background:none}.shot.g4 img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.shot.g5{display:block;height:auto;padding:0;aspect-ratio:auto;line-height:0;background:none}.shot.g5 img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top center}
+.btn,.menu,.ct button{transition:transform .08s,box-shadow .08s,filter .15s;-webkit-tap-highlight-color:transparent;user-select:none}
+.btn{--sh:#8a0a20;position:relative;transform:translateY(0);box-shadow:0 6px 0 var(--sh),0 11px 16px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--sh),0 15px 20px rgba(0,0,0,.28),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--sh),0 2px 5px rgba(0,0,0,.3),inset 0 3px 6px rgba(0,0,0,.25);filter:brightness(.97)}
+.btn.green{--sh:#064a27}.btn.ghost{--sh:var(--green);background:var(--bg)}.btn.light{--sh:#9fc4ad}.btn.outl{--sh:rgba(255,255,255,.45)}
+.hero .btn.ghost{--sh:rgba(255,255,255,.5);background:rgba(255,255,255,.1)}
+.menu,.ct button{box-shadow:0 4px 0 rgba(0,0,0,.35)}.menu:active,.ct button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:45}
+@media(prefers-reduced-motion:reduce){.btn,.menu,.ct button{transition:none}}
+.proj{--sh:var(--green);cursor:pointer;transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;user-select:none;box-shadow:0 8px 0 var(--sh),0 14px 22px rgba(0,0,0,.2)}
+.proj:nth-child(even){--sh:#8a0a20}
+.proj:hover{transform:translateY(-3px);box-shadow:0 11px 0 var(--sh),0 18px 26px rgba(0,0,0,.24)}
+.proj:active,.proj.hit{transform:translateY(7px);box-shadow:0 1px 0 var(--sh),0 2px 6px rgba(0,0,0,.3)}
+.proj .shot{position:relative}.proj .shot:after{content:"Tap to view";position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.68);color:#fff;font:700 .8rem/1.4 Manrope,sans-serif;padding:.25rem .75rem;border-radius:999px}
+dialog.lb{max-width:min(900px,95vw)}dialog.lb img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:10px;margin:.8rem 0 1.2rem;background:#0a1a12}
+@media(prefers-reduced-motion:reduce){.proj{transition:none}}
+.mk.ft{width:68px;height:86px;margin:1.4rem 0 1rem .8rem;display:block}
+@media(prefers-reduced-motion:reduce){.mk{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hat" viewBox="0 0 120 90"><path d="M14 66C18 30 44 8 76 10c20 1 32 14 36 30-10-8-20-6-22 26z" fill="#c8102e"/><path d="M30 40c10-14 26-22 44-22" stroke="#ff6b7d" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="4" y="60" width="102" height="24" rx="12" fill="#fff"/><circle cx="112" cy="40" r="11" fill="#fff"/></symbol></svg>
+<div class="top"><div class="wrap"><span>Season’s greetings from Lagos · <b id="xd">Christmas</b> · Available Monday to Sunday</span><a href="https://wa.me/2348160818006">Chat on WhatsApp</a></div></div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#home"><span class="mk"><img src="logo.png" alt=""><svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><use href="#hat"/></svg></span>Olayinka <b>. L</b></a>
+  <nav class="links" id="lk" aria-label="Main"><a href="#home">Home</a><a href="#about">About us</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a><a class="btn" href="#contact">Get a free quote</a></nav>
+  <button class="menu" id="mb" type="button" aria-expanded="false" aria-controls="lk">Menu</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home" data-title="Olayinka . L – WordPress developer and designer in Lagos">
+<div class="hero"><canvas id="snow" aria-hidden="true"></canvas><div class="wrap">
+  <div class="hg"><div><h1>WordPress developer and designer in <em>Lagos</em></h1>
+  <p class="sub">Websites and graphics that make your business look credible. I design, build and launch websites, and make the graphics that go with them.</p>
+  <div class="cta"><a class="btn" href="#work">View my work</a><a class="btn ghost" href="#contact">Contact me</a></div>
+  </div><figure class="vid"><span class="mk lg"><img src="logo.png" alt="Olayinka . L logo"><svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><use href="#hat"/></svg></span><video id="xv" src="video.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="Merry Christmas greeting video"></video></figure></div>
+  <div class="kpi"><div><b>1</b><span>Person, design to launch</span></div><div><b>4</b><span>Core services</span></div><div><b>3</b><span>AI builders: Lovable, Claude Code, Bolt</span></div><div><b>Lagos</b><span>Based, working online</span></div></div>
+</div></div>
+<div class="works"><div class="wrap"><b>Works with</b><span>WordPress</span><span>Lovable</span><span>Claude Code</span><span>Bolt</span><span>Graphics design</span></div></div>
+<section><div class="wrap">
+  <div class="head"><h2>What I do</h2><p>One person for the whole job, so nothing gets lost between a designer, a developer and a graphics person.</p></div>
+  <div class="grid">
+    <div class="card"><h3>WordPress development</h3><p>Sites you can edit yourself.</p><a href="#services">Learn more</a></div>
+    <div class="card"><h3>Website design</h3><p>Clear layouts that fit your business.</p><a href="#services">Learn more</a></div>
+    <div class="card"><h3>AI-built websites</h3><p>From idea to site in days.</p><a href="#services">Learn more</a></div>
+    <div class="card"><h3>Graphics and brand kits</h3><p>Logos, social posts and flyers that match.</p><a href="#services">Learn more</a></div>
+  </div>
+</div></section>
+<section class="soft"><div class="wrap">
+  <div class="head"><h2>Our work</h2><p>Sample entries for now. Each will be replaced with a real project and live link.</p></div>
+  <div class="grid">
+    <div class="proj"><div class="shot g1"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Business website</h3><p>WordPress · Design</p></div></div>
+    <div class="proj"><div class="shot g2"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Online store</h3><p>WordPress · Development</p></div></div>
+    <div class="proj"><div class="shot g3"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>AI-built landing page</h3><p>Lovable · Bolt</p></div></div>
+  </div>
+  <p style="margin-top:2rem"><a class="btn" href="#work">See more work</a></p>
+</div></section>
+<div class="band"><div class="wrap"><h2>Let’s talk about your project</h2><p>Have a project in mind? Get a free quote.</p><div class="cta"><a class="btn" href="#contact">Get a free quote</a><a class="btn outl" href="https://wa.me/2348160818006">Chat on WhatsApp</a></div></div></div>
+</div>
+
+<!-- ABOUT -->
+<div class="view" id="v-about" data-title="About us – Olayinka . L">
+<div class="page"><div class="wrap"><h1>About us</h1><p>One person for design, build and graphics.</p></div></div>
+<section><div class="wrap split">
+  <div>
+    <h2>Hi, I’m Lawal Olayinka</h2>
+    <p>I’m a WordPress developer and designer based in Lagos. I design websites, build them, and launch them, and I make the graphics that go with them, so your business looks the same on every screen and in print.</p>
+    <p>I’m also proficient with AI website tools like Lovable, Claude Code and Bolt. I use them to move fast, and I check every page myself before it goes to a client. I treat every site like it carries my own name, because it does.</p>
+    <h3>What you get when you work with me</h3>
+    <ul class="chk"><li>One person for design, build and graphics, so nothing is lost between teams</li><li>A WordPress site you can edit yourself after launch</li><li>A site that works on phones, tablets and laptops</li><li>Clear updates while the work is in progress</li></ul>
+  </div>
+  <div>
+    <h3>Skills and tools</h3>
+    <h4>Development</h4><div class="tags"><span>WordPress</span><span>Custom themes</span><span>Page builds</span><span>Speed fixes</span></div>
+    <h4>AI builders</h4><div class="tags"><span>Lovable</span><span>Claude Code</span><span>Bolt</span></div>
+    <h4>Design</h4><div class="tags"><span>Website design</span><span>Logos and brand kits</span><span>Social media graphics</span><span>Flyers</span></div>
+    <dl><dt>Based in</dt><dd>Lagos</dd><dt>Role</dt><dd>WordPress developer and designer, also graphics designer</dd><dt>Best way to reach me</dt><dd>WhatsApp, email or the contact form</dd></dl>
+  </div>
+</div></section>
+<section class="soft"><div class="wrap">
+  <div class="head"><h2>Why choose me</h2><p>You are hiring one person who cares how the site looks, how it works and how it makes your business look.</p></div>
+  <div class="grid">
+    <div class="card"><h3>One person, start to finish</h3><p>I design, build, launch and make the graphics. You explain things once, and nothing gets lost between a designer and a developer.</p></div>
+    <div class="card"><h3>A site you can edit yourself</h3><p>I build on WordPress and show you how to change text, images and pages, so you don’t have to wait on me for small updates.</p></div>
+    <div class="card"><h3>Fast, then checked by hand</h3><p>I use AI tools like Lovable, Claude Code and Bolt to move quickly, and I check every page myself before it reaches you.</p></div>
+    <div class="card"><h3>Made for phones first</h3><p>Most of your visitors will open the site on a phone. I test on phone and desktop so it reads well on both.</p></div>
+    <div class="card"><h3>Your brand looks the same everywhere</h3><p>The graphics, logo and social posts match your website, so customers recognise you on screen and in print.</p></div>
+    <div class="card"><h3>Clear communication</h3><p>You know what is happening at each stage, and I am available every day, Monday to Sunday.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><h2>Who I build for</h2><p>The kinds of people and businesses I work with most.</p></div>
+  <div class="grid">
+    <div class="card"><h3>Small businesses</h3><p>A clear website that explains what you sell and how to reach you.</p></div>
+    <div class="card"><h3>Online shops</h3><p>A store that shows your products well and is easy to buy from on a phone.</p></div>
+    <div class="card"><h3>Startups and new ideas</h3><p>A fast landing page, built with AI tools, to test your idea in public.</p></div>
+    <div class="card"><h3>Personal brands</h3><p>A portfolio or personal site, with graphics that match.</p></div>
+  </div>
+</div></section>
+</div>
+
+<!-- SERVICES -->
+<div class="view" id="v-services" data-title="Services – Olayinka . L">
+<div class="page"><div class="wrap"><h1>My services</h1><p>Everything a small business needs to look good and work well online, from one person.</p></div></div>
+<section><div class="wrap">
+  <div class="grid" id="svc"></div>
+  <p style="margin-top:2rem"><a class="btn" href="#contact">Get a free quote</a></p>
+</div></section>
+</div>
+
+<!-- WORK -->
+<div class="view" id="v-work" data-title="Our work – Olayinka . L">
+<div class="page"><div class="wrap"><h1>Our work</h1><p>These slots hold sample entries. Each will be replaced with a real project, a screenshot and a live link.</p></div></div>
+<section><div class="wrap"><div class="grid">
+  <div class="proj"><div class="shot g1"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Business website</h3><p>WordPress · Design</p></div></div>
+  <div class="proj"><div class="shot g2"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Online store</h3><p>WordPress · Development</p></div></div>
+  <div class="proj"><div class="shot g3"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>AI-built landing page</h3><p>Lovable · Bolt</p></div></div>
+  <div class="proj"><div class="shot g4"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Brand identity set</h3><p>Graphics · Branding</p></div></div>
+  <div class="proj"><div class="shot g5"><i></i><i class="b"></i><i></i></div><div class="t"><small>Sample</small><h3>Flyer and social set</h3><p>Graphics · Print</p></div></div>
+</div></div></section>
+<div class="band"><div class="wrap"><h2>Want to see yours here?</h2><p>Tell me about your project and I’ll send a free quote.</p><div class="cta"><a class="btn" href="#contact">Get a free quote</a></div></div></div>
+</div>
+
+<!-- FAQ -->
+<div class="view" id="v-faq" data-title="FAQ – Olayinka . L">
+<div class="page"><div class="wrap"><h1>Questions people ask</h1><p>Not here? Send me an email and I will answer.</p></div></div>
+<section><div class="wrap">
+  <details><summary>How long does a website take?</summary><p>It depends on the size of the site. After we talk about what you need, I give you a timeline before any work starts.</p></details>
+  <details><summary>What do I need to get started?</summary><p>Your business name, what you offer, and any logo, text or photos you already have. If you are missing something, I can help you create it.</p></details>
+  <details><summary>Can I edit the website myself?</summary><p>Yes. I build on WordPress and show you how to change text, images and pages after launch.</p></details>
+  <details><summary>Do you really use AI to build sites?</summary><p>Yes, with Lovable, Claude Code and Bolt. It makes the first version faster, and I check and refine every page by hand.</p></details>
+  <details><summary>Do you design logos and graphics too?</summary><p>Yes. I make logos, brand kits, social media graphics and flyers, so they match your website.</p></details>
+  <details><summary>How do payments work?</summary><p>The scope, price and payment steps are written down and agreed by both of us before work begins.</p></details>
+</div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact" data-title="Contact us – Olayinka . L">
+<div class="page"><div class="wrap"><h1>Let’s work together</h1><p>Have a project in mind? Get a free quote.</p></div></div>
+<section><div class="wrap split">
+  <div>
+    <div class="ct"><b>Email</b> <a href="mailto:Olacy182@gmail.com">Olacy182@gmail.com</a> <button type="button" data-copy="Olacy182@gmail.com">Copy</button></div>
+    <div class="ct"><b>WhatsApp</b> <a href="https://wa.me/2348160818006">+234 816 081 8006</a> <button type="button" data-copy="+234 816 081 8006">Copy</button></div>
+    <p style="margin-top:1rem"><a class="btn green" href="https://wa.me/2348160818006">Chat on WhatsApp</a></p>
+    <dl><dt>Location</dt><dd>Lagos</dd><dt>Role</dt><dd>WordPress developer and designer</dd><dt>Services</dt><dd>Websites, AI-built sites, graphics</dd><dt>Hours</dt><dd>Monday to Sunday</dd></dl>
+  </div>
+  <form id="f">
+    <label>Your name<input id="n" required autocomplete="name"></label>
+    <label>What do you need?<select id="k"><option>A WordPress website</option><option>A website redesign</option><option>An AI-built website</option><option>Graphics design</option><option>Something else</option></select></label>
+    <label>Tell me about your project<textarea id="m" rows="4" required></textarea></label>
+    <div class="cta"><button class="btn" type="button" id="em">Write the email</button><button class="btn ghost" type="button" id="wa">Send on WhatsApp</button><button class="btn ghost" type="button" id="cp">Copy message</button></div>
+    <p class="note" id="st" role="status">Email opens your email app with the message ready. WhatsApp opens a chat with it filled in. Nothing is sent until you press send in your app. If nothing opens, press Copy message.</p>
+  </form>
+</div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><span class="mk ft"><img src="logo.png" alt="Olayinka . L logo"><svg class="hat" viewBox="0 0 120 90" aria-hidden="true"><use href="#hat"/></svg></span><h3>Olayinka . L</h3><p>WordPress · AI-built sites · Graphics design</p></div>
+    <div><h3>Explore</h3><a href="#about">About us</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></div>
+    <div><h3>Services</h3><a href="#services">WordPress development</a><a href="#services">Website design</a><a href="#services">AI-built websites</a><a href="#services">Graphics design</a></div>
+    <div><h3>Contact</h3><p>Olacy182@gmail.com<br>WhatsApp +234 816 081 8006<br>Lagos · Available Monday to Sunday</p></div>
+  </div>
+  <div class="foot"><span>© 2026 Lawal Olayinka. All rights reserved. Merry Christmas and a happy new year. 🎄</span><span><button class="link" data-d="pp">Privacy Policy</button><button class="link" data-d="tu">Terms of Use</button></span></div>
+  <p style="margin-top:1rem;font-size:.85rem">The Olayinka. L name and logo belong to Lawal Olayinka. Other names, logos and project images shown here belong to their owners and appear to show the type of work I do.</p>
+</div></footer>
+
+<dialog class="lb" id="lb"><h3 id="lbt"></h3><img id="lbi" alt=""><button class="btn" data-x>Close</button></dialog>
+<dialog id="pp"><h3>Privacy Policy</h3><p>This website does not have accounts, does not run analytics, and does not set cookies of its own. What you type in the quote form stays in your browser until you send it yourself by email or WhatsApp. If you contact me, I use your details only to reply, discuss your project and send quotes. I do not sell or share them for advertising.</p><p>Fonts load from Google Fonts, so Google can see your IP address and browser details. This site is for businesses and adults. You can ask me to show, correct or delete what I hold at Olacy182@gmail.com.</p><button class="btn" data-x>Close</button></dialog>
+<dialog id="tu"><h3>Terms of Use</h3><p>By using this website you agree to these terms. The design, text, name and logo belong to Lawal Olayinka. Some project cards are examples and may not be finished client projects. Nothing here is a contract or a fixed price: scope, price, timeline and payment terms are written down and agreed before work begins.</p><p>The site is provided as it is, without promises that it will always be available or free of errors, and I am not responsible for the content of other websites it links to. Questions: Olacy182@gmail.com.</p><button class="btn" data-x>Close</button></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const S=[["WordPress development","Sites you can edit yourself","Custom themes and page builds on WordPress, set up so you can change text and images without me."],
+["Website design","Clear layouts that fit your business","A visual style and page layout for desktop and phone, agreed with you before any code is written."],
+["Website redesign","A fresh look for an old site","I rework a site that looks dated or is hard to use, and keep what already works."],
+["AI-built websites","From idea to site in days","I use Lovable, Claude Code and Bolt to build quickly, then refine the result by hand."],
+["Logos and brand kits","A mark people recognise","A logo, colours and fonts delivered as one kit, so your brand looks consistent."],
+["Social media graphics","Posts that match your site","Graphics sized for the platforms you use, in the same style as your website."],
+["Flyers and print","Designs ready to print","Flyers and print layouts that carry the same look as your online presence."],
+["Speed and fixes","Faster, cleaner, working","I clean up slow or broken WordPress sites and fix layout problems on phones."]];
+$("#svc").innerHTML=S.map(s=>`<div class="card"><h3>${s[0]}</h3><p><b>${s[1]}</b><br>${s[2]}</p><a href="#contact">Get started</a></div>`).join("");
+(function(){const n=new Date();let t=new Date(n.getFullYear(),11,25,23,59);if(t<n)t=new Date(n.getFullYear()+1,11,25,23,59);const d=Math.ceil((t-n)/864e5);$("#xd").textContent=d<=1?"Merry Christmas":d+" days to Christmas"})();
+
+const cv=$("#snow"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)");let F=[],W,H,run=false;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);F=Array.from({length:Math.min(170,Math.floor(W*H/9000))},()=>{const z=Math.random();return{x:Math.random()*W,y:Math.random()*H,z:z,r:.9+z*z*3.8,v:.5+z*1.8,p:Math.random()*6,s:.3+Math.random()*.9}})}
+let T=0;
+function draw(){x.clearRect(0,0,W,H);T+=.004;const g=Math.sin(T)*.7+Math.sin(T*2.3)*.4;
+F.forEach(f=>{const a=.4+f.z*.55,R=f.r*(f.z>.7?1.9:1.45),gr=x.createRadialGradient(f.x,f.y,0,f.x,f.y,R);gr.addColorStop(0,"rgba(255,255,255,"+a+")");gr.addColorStop(.55,"rgba(244,250,253,"+a*.9+")");gr.addColorStop(.85,"rgba(150,185,205,"+a*.35+")");gr.addColorStop(1,"rgba(150,185,205,0)");x.fillStyle=gr;x.beginPath();x.arc(f.x,f.y,R,0,7);x.fill();
+if(!rm.matches){f.p+=.012*f.s;f.y+=f.v;f.x+=Math.sin(f.p)*.5*f.s+g*(.3+f.z);if(f.y>H+10){f.y=-10;f.x=Math.random()*W}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10}});
+if(!rm.matches)requestAnimationFrame(draw)}
+addEventListener("resize",()=>{size();if(rm.matches)draw()});
+document.body.appendChild(cv);size();draw();
+function openLb(p){const i=p.querySelector("img");if(!i)return;p.classList.add("hit");setTimeout(()=>{p.classList.remove("hit");$("#lbi").src=i.src;$("#lbi").alt=i.alt;$("#lbt").textContent=p.querySelector("h3").textContent;$("#lb").showModal()},170)}
+$$(".proj").forEach(p=>{p.tabIndex=0;p.setAttribute("role","button");p.setAttribute("aria-label","View "+p.querySelector("h3").textContent);p.onclick=()=>openLb(p);p.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLb(p)}}});
+$("#lb").onclick=e=>{if(e.target===$("#lb"))$("#lb").close()};
+
+const names=["home","about","services","work","faq","contact"];
+function route(){let h=location.hash.slice(1);if(!names.includes(h))h="home";
+$$(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+h));
+$$("#lk a:not(.btn)").forEach(a=>a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+document.title=$("#v-"+h).dataset.title;
+$("#lk").classList.remove("open");$("#mb").setAttribute("aria-expanded",false);
+
+scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+$$(".shot.g1").forEach(s=>{s.innerHTML='<img src="business-website.jpg" alt="Real estate website design: Dream Home landing page">'});
+$$(".shot.g2").forEach(s=>{s.innerHTML='<img src="online-store.jpg" alt="Christmas online store design with sale banners">'});
+$$(".shot.g3").forEach(s=>{s.innerHTML='<img src="ai-landing-page.jpg" alt="AI-built landing page design for an automation platform">'});
+$$(".shot.g4").forEach(s=>{s.innerHTML='<img src="brand-identity.jpg" alt="Christmas brand identity board with logo, colours, business cards and gift tags">'});
+$$(".shot.g5").forEach(s=>{s.innerHTML='<img src="flyer.jpg" alt="Green and gold Christmas party invitation flyer">'});
+const xv=$("#xv");if(rm.matches){xv.removeAttribute("autoplay");xv.pause()}
+addEventListener("hashchange",()=>{if(location.hash.slice(1)&&location.hash!=="#home")xv.pause();else if(!rm.matches)xv.play().catch(()=>{})});
+$("#mb").onclick=()=>{const o=$("#lk").classList.toggle("open");$("#mb").setAttribute("aria-expanded",o)};
+
+$$("[data-copy]").forEach(b=>b.onclick=()=>cp(b.dataset.copy,b));
+function cp(t,b){const o=b?b.textContent:"";const ok=()=>{if(b){b.textContent="Copied";setTimeout(()=>b.textContent=o,1500)}else $("#st").textContent="Message copied."};
+try{navigator.clipboard.writeText(t).then(ok,()=>$("#st").textContent="Copy failed. Select the text and copy it by hand.")}catch(e){$("#st").textContent="Copy failed. Select the text and copy it by hand."}}
+function msg(){const n=$("#n").value.trim(),m=$("#m").value.trim();if(!n||!m){$("#st").textContent="Add your name and a short description of your project first.";return null}
+return `Hi Olayinka, my name is ${n}. I need: ${$("#k").value}.\n\n${m}`}
+$("#em").onclick=()=>{const t=msg();if(t)location.href="mailto:Olacy182@gmail.com?subject="+encodeURIComponent("Project enquiry")+"&body="+encodeURIComponent(t)};
+$("#wa").onclick=()=>{const t=msg();if(t)window.open("https://wa.me/2348160818006?text="+encodeURIComponent(t),"_blank","noopener")};
+$("#cp").onclick=()=>{const t=msg();if(t)cp(t)};
+$$("[data-d]").forEach(b=>b.onclick=()=>$("#"+b.dataset.d).showModal());
+$$("[data-x]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+</script>
+</body>
+</html>
